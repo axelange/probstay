@@ -385,10 +385,7 @@ export async function buildMandateData(
         agentRep: { fr: representative, en: representative },
         agentCapacity: { fr: capacity, en: capacityEn },
       },
-      new Set<MandateCondition>([
-        ...(input.hasPool ? (["pool"] as const) : []),
-        input.feesPayer === "TENANT" ? "feesTenant" : "feesOwner",
-      ]),
+      new Set<MandateCondition>(input.hasPool ? ["pool"] : []),
     ),
     place: clean(input.place) ?? MISSING,
     signatureDate: shortDay(input.signatureDate) ?? MISSING,

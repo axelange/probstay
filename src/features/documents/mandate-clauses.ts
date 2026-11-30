@@ -48,7 +48,7 @@ export type MandateSlot =
  * Article 9.4.2 has the owner attest that the pool carries a safety cover. An
  * owner whose property has no pool must not sign that.
  */
-export type MandateCondition = "pool" | "feesOwner" | "feesTenant";
+export type MandateCondition = "pool";
 
 export type MandateBlock =
   /** A numbered sub-section: "4.1 Tarifs de location" / "Rental pricing". */
@@ -112,12 +112,6 @@ export const MANDATE_OWNERSHIP = [
 ] as const;
 
 /** 4.4's answers on pets: the one line there with a third box. */
-/** Who bears the Agent's management fees — article 6 has a clause for each. */
-export const MANDATE_FEES_PAYERS = [
-  { key: "OWNER", label: "Propriétaire" },
-  { key: "TENANT", label: "Locataire" },
-] as const;
-
 export const MANDATE_PETS = [
   { key: "YES", fr: "Oui", en: "Yes" },
   { key: "NO", fr: "Non", en: "No" },
@@ -378,29 +372,19 @@ export const MANDATE_ARTICLES: MandateArticle[] = [
     n: 6,
     title: { fr: "Rémunération du Mandataire", en: "Agent’s fees" },
     blocks: [
-      // Who bears the fees is agreed owner by owner; one of the two follows.
       {
         kind: "p",
-        onlyWhen: "feesOwner",
         fr: [
-          "En rémunération de sa mission, le Mandataire perçoit des honoraires de gestion égaux à **25 % HT (TVA en sus au taux en vigueur)** du montant des loyers encaissés, conformément à son barème d’honoraires en vigueur, annexé au présent mandat (Annexe 2). Ce taux est fixé pour toute la durée du mandat.",
-          "Ces honoraires sont directement déduits des sommes encaissées pour le compte du Propriétaire et sont exigibles après encaissement effectif des loyers.",
+          "Les loyers nets figurant dans la Grille Tarifaire (Annexe 1) reviennent intégralement au Propriétaire.",
+          "Le Mandataire propose le bien à la location à un prix public égal au loyer net majoré de sa commission. Cette commission, à la charge du Propriétaire, est égale à **25 % HT (TVA en sus au taux en vigueur)** du loyer net, conformément au barème d’honoraires du Mandataire en vigueur, annexé au présent mandat (Annexe 2). Ce taux est fixé pour toute la durée du mandat.",
+          "Le Mandataire encaisse le prix public auprès du locataire, retient sa commission et reverse le loyer net au Propriétaire. La commission est exigible après encaissement effectif des sommes versées par le locataire. Exemple : pour un loyer net de 8 000 €, le prix public est de 10 400 €, la commission de 2 000 € HT (2 400 € TTC), et le Propriétaire reçoit 8 000 €.",
+          "À l’égard du locataire, le prix public constitue le loyer : l’acompte et le solde prévus à l’article 8.1 sont calculés sur ce prix.",
         ],
         en: [
-          "In consideration for its services, the Agent shall receive management fees equal to **25 % (excluding VAT, VAT payable in addition at the rate in force)** of the amount of the rents collected, in accordance with the Agent’s fee schedule in force, attached to this mandate (Appendix 2). This rate is fixed for the entire term of the mandate.",
-          "These fees shall be deducted directly from the amounts collected on behalf of the Owner and become payable upon effective receipt of the rental funds.",
-        ],
-      },
-      {
-        kind: "p",
-        onlyWhen: "feesTenant",
-        fr: [
-          "En rémunération de sa mission d’entremise, de négociation et de gestion de la location saisonnière, le Mandataire perçoit des honoraires fixés à **25 % HT, soit 30 % TTC (au taux de TVA en vigueur de 20 %)**, calculés sur le montant total des loyers, hors frais de ménage et taxe de séjour.",
-          "Ces honoraires sont intégralement à la charge du locataire. Le Propriétaire autorise expressément le Mandataire à facturer et encaisser ses honoraires directement auprès du locataire, en sus du loyer net propriétaire, lors de la réservation.",
-        ],
-        en: [
-          "In consideration for its services of intermediation, negotiation and management of the seasonal rental, the Agent shall receive fees set at **25 % excluding VAT, i.e. 30 % including VAT (at the VAT rate in force of 20 %)**, calculated on the total amount of the rents, excluding cleaning fees and tourist tax.",
-          "These fees are borne in full by the tenant. The Owner expressly authorizes the Agent to invoice and collect its fees directly from the tenant, in addition to the net rent due to the Owner, at the time of booking.",
+          "The net rents shown in the Pricing Schedule (Appendix 1) are paid in full to the Owner.",
+          "The Agent offers the property for rent at a public price equal to the net rent plus its commission. This commission, borne by the Owner, is equal to **25 % (excluding VAT, VAT payable in addition at the rate in force)** of the net rent, in accordance with the Agent’s fee schedule in force, attached to this mandate (Appendix 2). This rate is fixed for the entire term of the mandate.",
+          "The Agent collects the public price from the tenant, retains its commission and transfers the net rent to the Owner. The commission becomes payable upon effective receipt of the sums paid by the tenant. Example: for a net rent of €8,000, the public price is €10,400, the commission is €2,000 excluding VAT (€2,400 including VAT) and the Owner receives €8,000.",
+          "As regards the tenant, the public price constitutes the rent: the down payment and the balance referred to in Article 8.1 are calculated on that price.",
         ],
       },
     ],
@@ -998,7 +982,7 @@ export const MANDATE_FEES = {
       rows: [
         [
           "Commercialisation et gestion locative saisonnière",
-          "25 % des loyers encaissés",
+          "25 % du loyer net propriétaire",
         ],
       ],
     },
